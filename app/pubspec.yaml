@@ -1,0 +1,53 @@
+name: twist_mobile_app
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.4.0
+  riverpod: ^2.4.0
+  dio: ^5.3.0
+  flutter_secure_storage: ^9.0.0
+  shared_preferences: ^2.3.2
+  camera: ^0.10.5+5
+  image_picker: ^1.0.5
+  image: ^4.1.0
+  mobile_scanner: ^3.5.0
+  document_scanner_flutter: ^0.2.7
+  web_socket_channel: ^2.4.0
+  go_router: ^12.0.0
+  uuid: ^4.0.0
+  intl: ^0.19.0
+  logger: ^2.0.0
+  collection: ^1.18.0
+  connectivity_plus: ^6.0.3
+  package_info_plus: ^8.0.0
+  path_provider: ^2.1.2
+  path: ^1.9.0
+  crypto: ^3.0.3
+  http_parser: ^4.0.2
+
+  # UI
+  flutter_svg: ^2.0.9
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  mockito: ^5.4.0
+  test: ^1.24.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+
+# Notes:
+# - Add platform-specific permission entries (camera, storage, internet) in Android/iOS manifests.
+# - Keep pubspec in sync with docs/twist-flutter-code.md.
