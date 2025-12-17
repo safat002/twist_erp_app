@@ -3,6 +3,8 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/@mobile_app.iml" filepath="$PROJECT_DIR$/.idea/@mobile_app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/app/twist_mobile_app.iml" filepath="$PROJECT_DIR$/app/twist_mobile_app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/app/android/twist_mobile_app_android.iml" filepath="$PROJECT_DIR$/app/android/twist_mobile_app_android.iml" />
     </modules>
   </component>
 </project>

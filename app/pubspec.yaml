@@ -1,6 +1,7 @@
 name: twist_mobile_app
-version: 0.1.0
+version: 1.0.0+1
 publish_to: 'none'
+description: Twist ERP Mobile Document Capture App
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -8,25 +9,44 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  # State Management
   flutter_riverpod: ^2.4.0
   riverpod: ^2.4.0
+
+  # Networking
   dio: ^5.3.0
+  web_socket_channel: ^2.4.0
+  connectivity_plus: ^6.0.3
+
+  # Storage
   flutter_secure_storage: ^9.0.0
   shared_preferences: ^2.3.2
+  path_provider: ^2.1.2
+
+  # Camera & Document Scanning
   camera: ^0.10.5+5
-  image_picker: ^1.0.5
   image: ^4.1.0
   mobile_scanner: ^3.5.0
-  document_scanner_flutter: ^0.2.7
-  web_socket_channel: ^2.4.0
+  cunning_document_scanner: ^1.0.4
+  permission_handler: ^11.1.0
+
+  # Navigation
   go_router: ^12.0.0
+
+  # Crash Reporting (Sentry only - Firebase optional)
+  sentry_flutter: ^7.14.0
+  # Uncomment these when you add Firebase config files:
+  # firebase_core: ^2.24.0
+  # firebase_analytics: ^10.8.0
+  # firebase_crashlytics: ^3.4.9
+
+  # Utilities
   uuid: ^4.0.0
   intl: ^0.19.0
   logger: ^2.0.0
   collection: ^1.18.0
-  connectivity_plus: ^6.0.3
   package_info_plus: ^8.0.0
-  path_provider: ^2.1.2
   path: ^1.9.0
   crypto: ^3.0.3
   http_parser: ^4.0.2
@@ -34,12 +54,14 @@ dependencies:
   # UI
   flutter_svg: ^2.0.9
   google_fonts: ^6.2.1
+  cupertino_icons: ^1.0.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
   mockito: ^5.4.0
+  build_runner: ^2.4.0
   test: ^1.24.0
 
 flutter:
@@ -47,7 +69,3 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
-
-# Notes:
-# - Add platform-specific permission entries (camera, storage, internet) in Android/iOS manifests.
-# - Keep pubspec in sync with docs/twist-flutter-code.md.

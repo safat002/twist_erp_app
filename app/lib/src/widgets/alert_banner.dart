@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
-enum BannerTone { info, success, error }
+enum BannerTone { info, success, error, warning }
 
 class AlertBanner extends StatelessWidget {
   const AlertBanner({super.key, required this.message, this.tone = BannerTone.info});
@@ -10,19 +11,33 @@ class AlertBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = switch (tone) {
-      BannerTone.success => Colors.green.shade600,
-      BannerTone.error => Colors.red.shade600,
-      _ => Colors.blue.shade600,
+    final (color, bgColor, icon) = switch (tone) {
+      BannerTone.success => (TwistColors.success, TwistColors.successLight, Icons.check_circle_outline),
+      BannerTone.error => (TwistColors.danger, TwistColors.dangerLight, Icons.error_outline),
+      BannerTone.warning => (TwistColors.warning, TwistColors.warningLight, Icons.warning_amber_outlined),
+      _ => (TwistColors.info, TwistColors.infoLight, Icons.info_outline),
     };
     return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withOpacity(0.2)),
+      ),
       child: Row(
         children: [
-          Icon(Icons.info_outline, color: color),
-          const SizedBox(width: 8),
-          Expanded(child: Text(message, style: TextStyle(color: color))),
+          Icon(icon, color: color, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                color: color,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
         ],
       ),
     );

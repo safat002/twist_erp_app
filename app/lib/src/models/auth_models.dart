@@ -17,6 +17,45 @@ class LoginResponse {
     );
   }
 
+  /// Create from SimpleJWT response format
+  /// SimpleJWT returns: {"access": "...", "refresh": "..."}
+  factory LoginResponse.fromSimpleJwt(
+    Map<String, dynamic> json, {
+    required String username,
+    required String deviceName,
+  }) {
+    return LoginResponse(
+      user: User(
+        id: '', // Will be populated from token claims if needed
+        username: username,
+        email: '',
+        fullName: '',
+        company: Company(id: '', name: ''),
+      ),
+      accessToken: json['access'] as String,
+      refreshToken: json['refresh'] as String,
+      deviceId: deviceName, // Use device name as ID for SimpleJWT
+      expiresIn: 43200, // 12 hours default from Django settings
+    );
+  }
+
+  /// Create from SimpleJWT refresh response
+  factory LoginResponse.fromRefresh(Map<String, dynamic> json) {
+    return LoginResponse(
+      user: User(
+        id: '',
+        username: '',
+        email: '',
+        fullName: '',
+        company: Company(id: '', name: ''),
+      ),
+      accessToken: json['access'] as String,
+      refreshToken: json['refresh'] as String? ?? '',
+      deviceId: '',
+      expiresIn: 43200,
+    );
+  }
+
   Map<String, dynamic> toJson() => {
         'user': user.toJson(),
         'access_token': accessToken,
